@@ -69,9 +69,20 @@
 ###### - Accionar el servomotor para lograr la apertura de la tapa.
 ###### - Iniciar un ciclo de muestreo con el sensor de proximidad para determinar si el cofre era vaciado por el usuario del a aplicación.
 
-#### Lo primero que se realizó fue calcular el peso máximo de tapa que podría levantar el servomotor, ayudado por un sistema brazo-palanca. Se contaban con servos de 4kg de torque que debían suplir la necesidad de lograr una apertura de tapa de aproximadamente 85° partiendo de su estado de reposo (un cofre cerrado). Basados en diferentes cálculos matemáticos y ensayos se optó por integrar al servomotor un sistema de doble brazo-palanca fijado un extremo a la base del cofre, y en el otro extremo al servomotor, que estaría fijado además a un punto de la tapa. 
-#### La calibración del giro del servomotor también necesitó de un estudio de varias horas y con varios ensayos asociados, debido a que los servomotores son capaces de girar 360°, pero la tapa del cofre no podía girar más allá de los 85° desde su estado de reposo. Además, por cuestiones estéticas y ergonómicas, la posición final donde fue fijado el servomotor, cambiaba la relación entre los ejes de giro para la tapa y para el servo, por lo que a su vez, también variaban la relación de fuerza y el grado de revolución de cada parte del sistema.
+#### Lo primero que se realizó fue calcular el peso máximo de tapa que podría levantar el servomotor, ayudado por un sistema brazo-palanca (Ver imagen 8). Se contaban con servos de 4kg de torque que debían suplir la necesidad de lograr una apertura de tapa de aproximadamente 85° partiendo de su estado de reposo (un cofre cerrado). Basados en diferentes cálculos matemáticos y ensayos se optó por integrar al servomotor un sistema de doble brazo-palanca fijado un extremo a la base del cofre, y en el otro extremo al servomotor, que estaría fijado además a un punto de la tapa. 
+#### La calibración del giro del servomotor también necesitó de un estudio de varias horas y con varios ensayos asociados, debido a que los servomotores son capaces de girar 360°, pero la tapa del cofre no podía girar más allá de los 85° desde su estado de reposo. Además, por cuestiones estéticas y ergonómicas (Ver imagen 9), la posición final donde fue fijado el servomotor, cambiaba la relación entre los ejes de giro para la tapa y para el servo, por lo que a su vez, también variaban la relación de fuerza y el grado de revolución de cada parte del sistema.
 #### Una vez relacionados los sistemas de revoluciones de la tapa del cofre y el servo, se ajustó la configuración en el software para que el estado de reposo (ángulo inicial) del servomotor no provoque un daño a los componentes del cofre ni produjera un desperfecto de sí mismo. y además se calculó el grado máximo al que debía girar para obtener la apertura de tapa requerida.
+
+
+
+### Imagen 8 - Diseño del brazo-palanca
+![](https://lh3.googleusercontent.com/-Hj8KmORE86I1yvr2a-hxJLEbfgv_C1RF8t-sXF0fBSEPudHBQJgGUhpNXGyywx90_gPWY8FY8GTGi3eWb8CS48o0H3eeuWKHvUdmkl1V5eCHFsPScOlAwaCvtvcVJiv6fVoey_4KJFK9XE1tpQHiGK4EZQIHS3tnkgK4v9tWAVl0XkejYnUGrs1TQhklSR29Es9NZ7HhHsoPdwTozRAwMi5PEmaP9LdJbRjOGM9FI4Py8jegBRh3OQoXdC5BjNDDCrFlaN_oyLbRW8grLvCCg0Gvg3AqylhjrtPp2g-L8i2oacYZPh8Po0Eaa3_n_qxkl5hYsvShafcfsIIMfv2oVqh4wt2g9jEwaZ7hlvtIvrII3SRSl3C-6goqJ-OJML-zomI-XHGfnJof54piFQs6hF0PmGD2eOWiFwNjbkmOotmYmSZyPWweRDwK65SjUjh-efqBIPuhWk4gq4tHXoiDa36eHT87BRDco7PcKf745YAtxCX36AwyyqT_58lV2pPhEovbYGDq8VaU-Q6kAllzvYwC_dEH1lQhK2WMrGwpz-4OF7DVyam-TxF4yzABEcJt66jyCs6QRgLjvCJdvpJwoELlg5FSFvSZbbrdv_KBvRGnlV8cExnvyg3lPkJXzIMHCNORIH4FG7BJOPsK3oB7jwGp62iFgxI8xOkax2Snf6O9n2wV20EhKlH2DEygWq1EI-ofexzrMBjbhdY-DCNPtg=w339-h602-no?authuser=0)
+
+
+### Imagen 9 - Servomotor y sistema brazo-palanca colocados
+![](https://lh3.googleusercontent.com/3-55cQi__B_C_JOPwokPuG4nisk-YEIN8Ej7-vmyKjs6k0-JEcEOazr9uBosRiFk-LseB4MG70ir_trtRZCgc4TElcAAzfb78FCwqTBj5Agc59vGp_jthT82JLWKbWpGzb0H44uTY8tCqHBWetDAQzQS26MmCLuJtCTXIiypaSb3N6bDWGynq1YwvJzCFVF8i5T21iIt6x2UbEmxvl9gIIK_d9AePokYz49EzEOXywW1myo0bCguGYL41k7LGPDqZlxbVN0MpivxGHICggLen3AXDC4fViL4oRz_tpR7WOZeJNZL60TOZF-dt3Yg5ryaYeuL6jneT_RWrvGAnzbJH0ZpN5wyHmpKOVSmSHphX0mJb1zf6oo_7toRTiG1Qu_vePP-Ey1narWzlxMapLgtvk9rXglfaohReQzQhBn0SgWXskb2_Cyj6c665ozDo6lWF_tLN9ioB8tCumPIb428EzzK1JtLGOavL_xxKbPXd9yhsgKXRKZwbBy9hzmXm6tKcEdXsTSy5C4MOtxS3TZY0Zt-Pm5di1XB25isDwNY61nH8V6w-XQXxKcGwJOTFJ_7ueplmc_TMwxExGOeQajyjhdxKDWmUiMpdpuly_INdYuqYmi82jrGLWE1X17z908iP_aKmvrCHqsV6o-h1R88f1wcwRGWynxnSNuVU5d_V1aExnIMOTY-bK0DsLZAiwmjPpBhe9I4nzFnMlBqNdRL-K4=w451-h602-no?authuser=0)
+
+
 
 ## Sistema de detección de objetos
 #### La necesidad de establecer si había objetos dentro del cofre, era que el mismo debía "desactivarse" para el usuario de la aplicación una vez que ya no tuviese más nada que aportar al desarrollo de la experiencia, invitando al usuario a poner el foco de sus acciones en otros objetos y eventos ocurridos en el ambiente inmersivo. 
@@ -88,7 +99,7 @@
 
 ## Sistema de feedback al usuario
 #### El objetivo de esta etapa era generar en el usuario la sensación de que el cofre "se desactivaba" una vez que no tuviese nada más que ofrecer a la continuidad de la aplicación. Para lograr este efecto, nos apoyamos en el recurso visual, buscando mantener iluminado el cofre mientras tuviese objetos dentro, de manera que resalte del resto de los elementos del ambiente inmersivo y que invite al usuario a explorarlo. Cabe destacar en este punto, que la apertura no manipulada del cofre se realiza con las luces interiores encendidas, para captar la atención del usuario desde un primer momento, y que mientras tuviera una interacción pendiente, las luces se mantendrían encendidas.
-#### Para llevara cabo esta tarea se utilizaron leds  denominados "neopixel" (Ver imagen 8), que entre sus propiedades se destacan:
+#### Para llevara cabo esta tarea se utilizaron leds  denominados "neopixel" (Ver imagen 10), que entre sus propiedades se destacan:
 ###### - Ser rgb.
 ###### - Tener una profundidad de color de 24bits o "true color".
 ###### - Ser multiplexables, por lo que reducen la cantidad de puertos de conexión necesarios en el microcontrolador.
@@ -98,7 +109,7 @@
 ###### - Generar una red de leds de a lo sumo 255 componentes con una sola línea de conexión.
 ###### - Poder tratar a la tira de leds como un arreglo unidimensional (un vector) dentro el código fuente del programa y acceder a un índice determinado, iterar sobre la estructura, etc.
 
-### Imagen 8 - Neopixel Leds
+### Imagen 10 - Neopixel Leds
 ![](https://lh3.googleusercontent.com/8NfNHMMeo4yR9KEMar_nMayW0d_IudHohePRFC-rDOFRJ9lKIw2bTZHBbwaQRflKYLKZ8r0ulBCIZtmimQeNi9W2kff8jo5mod5mR2N7h0Bzbm-mz7R0KmPQc33x8p4Ao4v-rbp9e6H7f7EXYAjLcWwehBPnxLLrZ148nPDzGZl4RYSCiPsrRVKZMqbvfwUvh3VsSE5Tlqqu7Iu32mKS2OLA28oHya6t8PEnZhdZs19bsqrOQAgUrZZmWLm-Z6dGWN9YOLUVRMP6pzKvpIxdz2_iq7p-k7Sn6TFQfWQahF2UEVrn77agkJd95S2K2aspDdBYjwmrsR7JEcvuWrT6hLgZZWYyyUUyWnu9Eu05tWnZ50T9bgkdpZ2uWhtoPKYRTPnqsVLps4Uulq5SksfI2BABnzWCbS9VmHjl5OWa38ft8Q0vewjzuwT76clOazibIqWcg9z-J1yRRB1L-0nwis-PF-eDZeFd7mIghqamu4aN2p6ZzUcaXC1uNzxOFkLG7Sklu5Tp1Wn9XrRmsf1HLceEdSeaBdObF7kn1PSax7gK2kp_a1jhTVPJtgDzS691GUZ6m4kMNXCNWfvdkv1HdfkRkoPb33DE6fwn3dOm5U6mOwuW53NNCxPvn0VzBahLXSuBjiM035AKs7JApILbAz6nVIlNS1eispcjVToO5XACMMbeFBU2V8qR6qzjR25T8leQk9C02t7Sx141aYABo5s=w452-h602-no?authuser=0)
 
 
